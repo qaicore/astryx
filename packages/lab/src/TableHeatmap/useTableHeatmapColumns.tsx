@@ -97,12 +97,10 @@ export function heatmapBandPaint(
 }
 
 const styles = stylex.create({
-  // A heat cell keeps its band colour in every row state, so its text keeps
-  // its contrast. A pinned column paints `--table-sticky-background` as its
-  // opaque base and replays the row's `--table-row-overlay` over it; a heat
-  // cell sets the base to its band and clears the overlay. A truncating cell
-  // wraps its value in Text, which reads `--color-text-primary`, so the cell
-  // sets that token to its text colour too.
+  // A pinned column paints `--table-sticky-background` as its opaque base.
+  // It replays the row's `--table-row-overlay` over that base. A heat cell
+  // sets the base to its band and clears the overlay to preserve contrast.
+  // Truncated values use Text, which reads `--color-text-primary`.
   fill: (background: string, text: string) => ({
     backgroundColor: background,
     color: {

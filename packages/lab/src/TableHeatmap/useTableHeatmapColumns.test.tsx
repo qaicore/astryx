@@ -101,7 +101,7 @@ describe('useTableHeatmapColumns', () => {
     expect(dark).toHaveTextContent('100');
   });
 
-  it('gives a truncated value, which Text wraps, the same text colour', () => {
+  it('chooses text with contrast-color() of the band and wraps a truncated value in Text', () => {
     render(<HeatmapTable heat={SALES} textOverflow="truncate" />);
     const light = cellOf('North', 'sales');
     const dark = cellOf('Central', 'sales');
